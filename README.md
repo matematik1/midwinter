@@ -10,7 +10,7 @@ A new year theme for [BetterDiscord](https://betterdiscord.app): a dark winter n
 
 ## Install
 
-1. Download [midwinter.theme.css](https://github.com/matematik1/midwinter/raw/main/midwinter.theme.css) (right click, "Save link as").
+1. Download [midwinter.theme.css](https://github.com/matematik1/midwinter/releases/latest/download/midwinter.theme.css).
 2. Put it in your themes folder: Discord settings → BetterDiscord → Themes → folder button.
 3. Turn off other themes and turn on **midwinter**.
 
@@ -50,7 +50,7 @@ Open `midwinter.theme.css` and edit the values at the top. Colors and the regula
 
 ### Встановлення
 
-1. Завантаж [midwinter.theme.css](https://github.com/matematik1/midwinter/raw/main/midwinter.theme.css) (правою кнопкою → «Зберегти посилання як»).
+1. Завантаж [midwinter.theme.css](https://github.com/matematik1/midwinter/releases/latest/download/midwinter.theme.css).
 2. Поклади файл у теку тем: налаштування Discord → BetterDiscord → Themes → кнопка з текою.
 3. Вимкни інші теми й увімкни **midwinter**.
 
