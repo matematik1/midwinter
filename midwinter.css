@@ -10,6 +10,7 @@ body {
     --snow-speed: 1;
     --snow-opacity: 1;
     --snow-front-opacity: 0.55;
+    --midwinter-rush: 1;
 
     /* BetterDiscord's own switches and buttons are blue by default */
     --bd-brand: var(--accent-3);
@@ -63,7 +64,7 @@ body {
             opacity: var(--snow-opacity);
             pointer-events: none;
             animation:
-                midwinter-fall calc(var(--fall) / var(--snow-speed)) linear infinite,
+                midwinter-fall calc(var(--fall) / var(--snow-speed) / var(--midwinter-snow-speed, 1) / var(--midwinter-rush)) linear infinite,
                 midwinter-sway var(--sway) ease-in-out infinite alternate;
         }
         &::before {
@@ -101,7 +102,7 @@ body {
         pointer-events: none;
         background: url('assets/snow-front.svg?v=1.1.1') 0 0 / 1000px 1000px;
         animation:
-            midwinter-fall calc(var(--fall) / var(--snow-speed)) linear infinite,
+            midwinter-fall calc(var(--fall) / var(--snow-speed) / var(--midwinter-snow-speed, 1) / var(--midwinter-rush)) linear infinite,
             midwinter-sway 8s ease-in-out infinite alternate;
     }
     html:not(.app-focused) body::after {
@@ -233,6 +234,103 @@ body,
     --control-connected-text-default: var(--text-0);
     --control-connected-text-hover: var(--text-0);
     --control-connected-text-active: var(--text-0);
+}
+
+/* ---------- settings window: values picked there win over the ones in the theme file ---------- */
+/* the defaults have no rule here, so hand-edited options keep working */
+
+@container root style(--midwinter-snow-on: false) {
+    html body {
+        --snow: off;
+    }
+}
+@container root style(--midwinter-snow-front: false) {
+    html body {
+        --snow-front: off;
+    }
+}
+@container root style(--midwinter-snow-caps: false) {
+    html body {
+        --snow-caps: off;
+    }
+}
+@container root style(--midwinter-garland: false) {
+    html body {
+        --garland: off;
+    }
+}
+@container root style(--midwinter-garland-twinkle: false) {
+    html body {
+        --garland-twinkle: off;
+    }
+}
+@container root style(--midwinter-clear-panels: false) {
+    html body {
+        --clear-panels: off;
+    }
+}
+
+@container root style(--midwinter-snow: light) {
+    html body {
+        --snow-front: off;
+        --snow-opacity: 0.8;
+    }
+    #app-mount div[class^='bg_']::after {
+        display: none;
+    }
+}
+@container root style(--midwinter-snow: normal) {
+    html body {
+        --snow-front: off;
+    }
+}
+@container root style(--midwinter-snow: blizzard) {
+    html body {
+        --snow-front-opacity: 0.8;
+        --midwinter-rush: 2.5;
+    }
+    /* turned layers fall at an angle, the wider edges keep the corners covered */
+    #app-mount div[class^='bg_']::before,
+    #app-mount div[class^='bg_']::after,
+    body::after {
+        --edge: calc(25vmax + 100px);
+        inset: calc(var(--tile) * -1 - var(--edge)) calc(var(--edge) * -1) calc(var(--edge) * -1);
+        rotate: 16deg;
+    }
+    /* the same flakes three times, shifted: much denser, and the loop stays seamless */
+    #app-mount div[class^='bg_']::before {
+        background:
+            url('assets/snow-far.svg?v=1.1.1') 0 0 / 700px 900px,
+            url('assets/snow-far.svg?v=1.1.1') 230px 310px / 700px 900px,
+            url('assets/snow-far.svg?v=1.1.1') 470px 590px / 700px 900px;
+    }
+    #app-mount div[class^='bg_']::after {
+        background:
+            url('assets/snow-near.svg?v=1.1.1') 0 0 / 900px 1100px,
+            url('assets/snow-near.svg?v=1.1.1') 310px 370px / 900px 1100px,
+            url('assets/snow-near.svg?v=1.1.1') 590px 730px / 900px 1100px;
+    }
+    body::after {
+        background:
+            url('assets/snow-front.svg?v=1.1.1') 0 0 / 1000px 1000px,
+            url('assets/snow-front.svg?v=1.1.1') 430px 470px / 1000px 1000px;
+    }
+}
+
+@container root style(--midwinter-photo: valley) {
+    html body {
+        --background-image-url: linear-gradient(hsl(222 40% 6% / 0.15), hsl(222 40% 6% / 0.35)), url('https://matematik1.github.io/midwinter/assets/valley.webp');
+    }
+}
+@container root style(--midwinter-photo: tree) {
+    html body {
+        --background-image-url: linear-gradient(hsl(222 40% 6% / 0.15), hsl(222 40% 6% / 0.35)), url('https://matematik1.github.io/midwinter/assets/tree.webp?v=1.2.0');
+    }
+}
+@container root style(--midwinter-photo: none) {
+    html body {
+        --background-image-url: linear-gradient(hsl(222 40% 7%), hsl(222 36% 14%));
+    }
 }
 
 /* ---------- accessibility ---------- */

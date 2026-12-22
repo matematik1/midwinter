@@ -2,7 +2,7 @@
  * @name midwinter
  * @description a new year theme: winter night colors, warm lights, heavy snow and a garland. based on midnight by refact0r.
  * @author matematik1
- * @version 1.1.1
+ * @version 1.2.0
  * @invite aErumZF58E
  * @website https://matematik1.github.io/midwinter/
  * @source https://github.com/matematik1/midwinter/blob/main/midwinter.theme.css
@@ -11,7 +11,88 @@
 /* midnight by refact0r (MIT): layout and colors engine */
 @import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
 /* midwinter: snow, garland, snow caps */
-@import url('https://matematik1.github.io/midwinter/midwinter.css?v=1.1.1');
+@import url('https://matematik1.github.io/midwinter/midwinter.css?v=1.2.0');
+
+/*
+ * settings: BetterDiscord versions with theme settings show these in the theme's own settings window.
+ * for older versions there is the MidwinterSettings plugin, see the readme.
+ * you can still edit the options below by hand.
+ */
+@property --midwinter-snow-on {
+    syntax: "true | false";
+    inherits: true;
+    initial-value: true;
+    name: "Falling snow";
+    note: "Turn all falling snow on or off.";
+    group: "Snow";
+}
+@property --midwinter-snow {
+    syntax: "light | normal | heavy | blizzard";
+    inherits: true;
+    initial-value: heavy;
+    name: "Snow amount";
+    note: "From a few flakes to a blizzard.";
+    group: "Snow";
+}
+@property --midwinter-snow-speed {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 1;
+    min: 0.5;
+    max: 3;
+    step: 0.1;
+    name: "Snow speed";
+    note: "1 is the regular speed.";
+    group: "Snow";
+}
+@property --midwinter-snow-front {
+    syntax: "true | false";
+    inherits: true;
+    initial-value: true;
+    name: "Snow in front";
+    note: "Extra snow over the whole window, settings included. Only for heavy and blizzard.";
+    group: "Snow";
+}
+@property --midwinter-snow-caps {
+    syntax: "true | false";
+    inherits: true;
+    initial-value: true;
+    name: "Snow on panels";
+    note: "Snow caps and drifts lying on the panels.";
+    group: "Snow";
+}
+@property --midwinter-photo {
+    syntax: "church | valley | tree | none";
+    inherits: true;
+    initial-value: church;
+    name: "Background";
+    note: "Snowy church, mountain valley, room with a tree, or a plain dark color.";
+    group: "Background";
+}
+@property --midwinter-clear-panels {
+    syntax: "true | false";
+    inherits: true;
+    initial-value: true;
+    name: "Clear panels";
+    note: "Snow and photo show through the panels. Off makes them frosted glass.";
+    group: "Background";
+}
+@property --midwinter-garland {
+    syntax: "true | false";
+    inherits: true;
+    initial-value: true;
+    name: "Garland";
+    note: "Garland along the top edge.";
+    group: "Garland";
+}
+@property --midwinter-garland-twinkle {
+    syntax: "true | false";
+    inherits: true;
+    initial-value: true;
+    name: "Twinkling lights";
+    note: "Soft twinkling of the garland.";
+    group: "Garland";
+}
 
 body {
     /* ===== new year options ===== */

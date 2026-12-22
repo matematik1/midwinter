@@ -14,13 +14,25 @@ A new year theme for [BetterDiscord](https://betterdiscord.app): a dark winter n
 
 ## Install
 
-1. Download [midwinter.theme.css](https://github.com/matematik1/midwinter/releases/latest/download/midwinter.theme.css).
+1. Download the theme from [the midwinter page](https://matematik1.github.io/midwinter/).
 2. Put it in your themes folder: Discord settings → BetterDiscord → Themes → folder button.
 3. Turn off other themes and turn on **midwinter**.
 
+## Settings window
+
+Snow on or off, four snow presets (light, normal, heavy, blizzard), snow speed, four backgrounds (church, valley, tree, no photo), clear panels and the garland.
+
+BetterDiscord 1.14.5 has no settings for themes yet, so there is a small plugin for it:
+
+1. Download `MidwinterSettings.plugin.js` from [the midwinter page](https://matematik1.github.io/midwinter/).
+2. Put it in your plugins folder: Discord settings → BetterDiscord → Plugins → folder button.
+3. Turn on **MidwinterSettings** and click its gear button.
+
+The theme also declares the same settings in the format that BetterDiscord is building in. Once your version shows a settings button on the theme itself, you can delete the plugin.
+
 ## Options
 
-Open `midwinter.theme.css` and edit the values at the top. Colors and the regular midnight options are below them.
+You can also set everything by hand. Values picked in the settings window win. Open `midwinter.theme.css` and edit the values at the top. Colors and the regular midnight options are below them.
 
 | Option | Values | What it does |
 | --- | --- | --- |
@@ -43,5 +55,5 @@ Open `midwinter.theme.css` and edit the values at the top. Colors and the regula
 - Code: MIT, see [LICENSE](LICENSE). The theme loads midnight, © refact0r, MIT, and its theme file is derived from it.
 - `church.webp`: photo by [Livia](https://unsplash.com/photos/NEFZEwCTyb0), Unsplash License.
 - `valley.webp`: photo by [Berny Steiner](https://unsplash.com/photos/7Ris8OCh9Nw), Unsplash License.
-- `tree.webp`: photo by [Altered Reality](https://stocksnap.io/photo/bokeh-holiday-CWF71OUT9U), CC0.
+- `tree.webp`: photo by [Altered Reality](https://stocksnap.io/photo/bokeh-holiday-CWF71OUT9U), CC0, recolored to night blue.
 - Snow, garland and icons were drawn for this theme.
