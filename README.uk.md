@@ -6,7 +6,7 @@
 
 ![midwinter у Discord](assets/screenshot.webp)
 
-<sub>midwinter на сервері LIGALIZ.</sub>
+<sub>midwinter на сервері LIGALIZ. [Заходь до нас у Discord](https://discord.gg/aErumZF58E).</sub>
 
 ## Встановлення
 

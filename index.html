@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>midwinter, a new year theme for BetterDiscord</title>
+<meta name="description" content="A dark winter night, warm lights, heavy snow and a garland for your Discord.">
+<meta property="og:title" content="midwinter, a new year theme for BetterDiscord">
+<meta property="og:description" content="A dark winter night, warm lights, heavy snow and a garland for your Discord.">
+<meta property="og:image" content="https://matematik1.github.io/midwinter/assets/preview.png">
+<link rel="icon" href="assets/tree.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root { color-scheme: dark; --bg: hsl(222 38% 9%); --text: hsl(222 38% 90%); --soft: hsl(222 24% 78%); --amber: oklch(77% 0.12 68); }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; overflow-x: hidden; background: var(--bg); color: var(--soft); font: 400 1.0625rem/1.6 Figtree, system-ui, sans-serif; }
+.photo { position: fixed; inset: 0; z-index: -2; background: linear-gradient(hsl(222 40% 6% / .55), hsl(222 40% 6% / .85)), url(assets/church.webp) 50% / cover; }
+.snow { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.snow::before, .snow::after { content: ''; position: absolute; inset: calc(var(--tile) * -1) 0 0; animation: fall var(--time) linear infinite; }
+.snow::before { --tile: 900px; --time: 42s; background: url(assets/snow-far.svg?v=1.1.1) 0 0 / 700px 900px; }
+.snow::after { --tile: 1100px; --time: 28s; background: url(assets/snow-near.svg?v=1.1.1) 0 0 / 900px 1100px; }
+@keyframes fall { to { transform: translateY(var(--tile)); } }
+.garland { height: 24px; background: url(assets/garland-glow.svg?v=1.1.1) 50% 0 / 480px 24px repeat-x, url(assets/garland.svg?v=1.1.1) 50% 0 / 480px 24px repeat-x; }
+main { max-width: 1040px; margin: 0 auto; padding: clamp(40px, 9vh, 96px) 20px 64px; }
+h1 { margin: 0; color: #fff; font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.lead { max-width: 34rem; margin: 18px 0 28px; color: var(--text); font-size: 1.2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions a { padding: 12px 20px; border: 1px solid hsl(222 60% 92% / .18); border-radius: 12px; background: hsl(222 34% 21% / .8); color: var(--text); font-weight: 600; text-decoration: none; }
+.actions a:hover { border-color: hsl(40 90% 75% / .6); }
+.actions .main { border-color: transparent; background: var(--amber); color: hsl(222 38% 8%); }
+.actions .main:hover { background: oklch(82% 0.11 72); }
+a:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+.shot { display: block; width: 100%; height: auto; margin: 48px 0; border: 1px solid hsl(222 60% 80% / .16); border-radius: 16px; }
+section { max-width: 38rem; }
+h2 { margin: 0 0 8px; color: #fff; font-size: 1.4rem; }
+ol { margin: 0; padding-left: 1.3em; }
+footer { margin-top: 48px; font-size: .95rem; }
+section a, footer a { color: oklch(82% 0.11 72); }
+@media (prefers-reduced-motion: reduce) { .snow::before, .snow::after { animation: none; } }
+</style>
+</head>
+<body>
+<div class="photo"></div>
+<div class="snow"></div>
+<div class="garland"></div>
+<main>
+  <h1>midwinter</h1>
+  <p class="lead">A new year theme for BetterDiscord: a dark winter night, warm lights, heavy snow and a garland.</p>
+  <div class="actions">
+    <a class="main" href="midwinter.theme.css" download>Download theme</a>
+    <a href="https://discord.gg/aErumZF58E">Join LIGALIZ on Discord</a>
+    <a href="https://github.com/matematik1/midwinter">GitHub</a>
+  </div>
+  <img class="shot" src="assets/screenshot.webp" width="1279" height="719" alt="Discord with the midwinter theme: snow on the panels, a garland on top and a snowy village in the background">
+  <section>
+    <h2>Install</h2>
+    <ol>
+      <li>Install <a href="https://betterdiscord.app">BetterDiscord</a> and download the theme.</li>
+      <li>Open Discord settings, BetterDiscord, Themes, and click the folder button.</li>
+      <li>Put the file there, turn off other themes and turn on midwinter.</li>
+    </ol>
+  </section>
+  <footer>Based on <a href="https://github.com/refact0r/midnight-discord">midnight</a> by refact0r. Photo by <a href="https://unsplash.com/photos/NEFZEwCTyb0">Livia</a>.</footer>
+</main>
+</body>
+</html>

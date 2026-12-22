@@ -6,7 +6,7 @@ A new year theme for [BetterDiscord](https://betterdiscord.app): a dark winter n
 
 ![midwinter in Discord](assets/screenshot.webp)
 
-<sub>midwinter on the LIGALIZ server.</sub>
+<sub>midwinter on the LIGALIZ server. [Join us on Discord](https://discord.gg/aErumZF58E).</sub>
 
 ![Theme preview](assets/preview.png)
 
