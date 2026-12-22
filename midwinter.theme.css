@@ -1,8 +1,8 @@
 /**
  * @name midwinter
- * @description a cozy new year theme: dark wood tones, amber lights, snow and a garland. based on midnight by refact0r.
+ * @description a new year theme: winter night colors, warm lights, heavy snow and a garland. based on midnight by refact0r.
  * @author matematik1
- * @version 1.0.0
+ * @version 1.1.0
  * @website https://github.com/matematik1/midwinter
  * @source https://github.com/matematik1/midwinter/blob/main/midwinter.theme.css
 */
@@ -14,17 +14,19 @@
 
 body {
     /* ===== new year options ===== */
-    --snow: on; /* on / off: falling snow behind the panels */
+    --snow: on; /* on / off: all falling snow */
     --snow-speed: 1; /* 0.5 = slower, 2 = faster */
-    --snow-opacity: 0.8; /* 0 to 1 */
+    --snow-opacity: 1; /* 0 to 1: snow behind the panels */
+    --snow-front: on; /* on / off: extra snow in front of everything, settings and menus included */
+    --snow-front-opacity: 0.55; /* 0 to 1 */
     --garland: on; /* on / off: garland along the top edge */
     --garland-twinkle: on; /* on / off: soft twinkling */
-    --snow-caps: on; /* on / off: snow on top of the panels */
+    --snow-caps: on; /* on / off: snow lying on the panels */
 
     /* background photo: church.webp (default), valley.webp or tree.webp. any other image url works too */
     /* the gradient darkens the photo, raise 0.25 / 0.45 for a darker one */
     --background-image: on; /* on / off */
-    --background-image-url: linear-gradient(hsl(24 30% 5% / 0.25), hsl(24 30% 5% / 0.45)), url('https://matematik1.github.io/midwinter/assets/church.webp');
+    --background-image-url: linear-gradient(hsl(222 40% 6% / 0.15), hsl(222 40% 6% / 0.35)), url('https://matematik1.github.io/midwinter/assets/church.webp');
 
     /* home button icon: tree.svg or snowflake.svg */
     --custom-dms-icon: custom; /* off: discord icon, hide: no icon, custom: icon below */
@@ -67,7 +69,7 @@ body {
     --clear-panels: on; /* on: snow and photo show through the panels, off: frosted glass panels (heavier for the gpu) */
     --panel-blur: on; /* on / off: blur for menus and popups, and for panels if clear panels are off */
     --blur-amount: 12px;
-    --bg-floating: hsl(24 20% 10% / 0.95); /* menus and popups */
+    --bg-floating: hsl(222 34% 11% / 0.95); /* menus and popups */
 
     /* chat bar */
     --custom-chatbar: off; /* off, separated */
@@ -81,22 +83,22 @@ body {
     --colors: on; /* off: default discord colors */
 
     /* text */
-    --text-0: hsl(24 30% 8%); /* on colored elements */
-    --text-1: hsl(36 50% 95%); /* brightest */
-    --text-2: hsl(34 34% 87%); /* headings */
-    --text-3: hsl(32 22% 77%); /* normal text */
-    --text-4: hsl(30 13% 62%); /* icons and channels */
-    --text-5: hsl(28 9% 48%); /* muted channels, timestamps */
+    --text-0: hsl(222 38% 8%); /* on colored elements */
+    --text-1: hsl(222 60% 97%); /* brightest */
+    --text-2: hsl(222 38% 90%); /* headings */
+    --text-3: hsl(222 24% 81%); /* normal text */
+    --text-4: hsl(222 17% 67%); /* icons and channels */
+    --text-5: hsl(222 12% 53%); /* muted channels, timestamps */
 
     /* backgrounds: the last number is opacity, raise it for more contrast */
-    --bg-1: hsl(26 18% 24% / 0.75); /* buttons when clicked */
-    --bg-2: hsl(26 18% 19% / 0.75); /* buttons */
-    --bg-3: hsl(24 20% 13% / 0.75); /* secondary elements */
-    --bg-4: hsl(24 24% 8% / 0.75); /* main panels */
-    --hover: hsl(32 40% 70% / 0.06);
-    --active: hsl(32 40% 70% / 0.12);
-    --active-2: hsl(32 40% 70% / 0.18);
-    --message-hover: hsl(24 30% 4% / 0.18);
+    --bg-1: hsl(222 32% 27% / 0.75); /* buttons when clicked */
+    --bg-2: hsl(222 34% 21% / 0.75); /* buttons */
+    --bg-3: hsl(222 36% 14% / 0.75); /* secondary elements */
+    --bg-4: hsl(222 38% 9% / 0.74); /* main panels */
+    --hover: hsl(222 60% 80% / 0.07);
+    --active: hsl(222 60% 80% / 0.13);
+    --active-2: hsl(222 60% 80% / 0.19);
+    --message-hover: hsl(222 40% 4% / 0.2);
 
     /* accents */
     --accent-1: var(--amber-1); /* links */
@@ -120,8 +122,8 @@ body {
     /* borders */
     --border-light: var(--hover);
     --border: var(--active);
-    --border-hover: hsl(34 70% 70% / 0.28);
-    --button-border: hsl(34 40% 90% / 0.1);
+    --border-hover: hsl(40 90% 75% / 0.35);
+    --button-border: hsl(222 60% 92% / 0.12);
 
     /* amber: the lights */
     --amber-1: oklch(82% 0.11 72);

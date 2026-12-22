@@ -8,10 +8,21 @@
 
 body {
     --snow-speed: 1;
-    --snow-opacity: 0.8;
+    --snow-opacity: 1;
+    --snow-front-opacity: 0.55;
+
+    /* BetterDiscord's own switches and buttons are blue by default */
+    --bd-brand: var(--accent-3);
+    --bd-brand-hover: var(--accent-4);
+    --bd-brand-active: var(--accent-5);
 }
 
 @property --snow {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+@property --snow-front {
     syntax: 'off | on';
     inherits: false;
     initial-value: on;
@@ -72,6 +83,28 @@ body {
     /* no work for the GPU while you are in a game or another window */
     html:not(.app-focused) #app-mount div[class^='bg_']::before,
     html:not(.app-focused) #app-mount div[class^='bg_']::after {
+        animation-play-state: paused;
+    }
+}
+
+/* ---------- front snow: a light layer over everything, settings and menus included ---------- */
+
+@container body style(--snow: on) and style(--snow-front: on) {
+    body::after {
+        --tile: 1000px;
+        --fall: 24s;
+        content: '';
+        position: fixed;
+        inset: calc(var(--tile) * -1) -40px 0;
+        z-index: 10000;
+        opacity: var(--snow-front-opacity);
+        pointer-events: none;
+        background: url('assets/snow-front.svg') 0 0 / 1000px 1000px;
+        animation:
+            midwinter-fall calc(var(--fall) / var(--snow-speed)) linear infinite,
+            midwinter-sway 8s ease-in-out infinite alternate;
+    }
+    html:not(.app-focused) body::after {
         animation-play-state: paused;
     }
 }
@@ -139,18 +172,46 @@ body {
     }
 }
 
-/* ---------- snow caps on the panels (not on the chat, to keep messages readable) ---------- */
+/* ---------- snow lying on the panels (not on the chat, to keep messages readable) ---------- */
 
 @container body style(--snow-caps: on) {
-    #app-mount [class*='sidebar_'] [class*='guilds_'] /* server list */,
-    #app-mount [class*='sidebarList_'] /* channel list */,
-    #app-mount [class*='panels_'] /* user panel */,
-    #app-mount [class*='chat_'] > [class*='subtitleContainer_'] /* chat title bar */,
-    #app-mount [class^='container_']:has(> [class*='membersWrap_']) /* member list */ {
-        background-image: url('assets/snowcap.svg');
-        background-size: 288px 9px;
-        background-repeat: repeat-x;
+    #app-mount {
+        --midwinter-cap: url('assets/snowcap.svg');
+        --midwinter-drift: url('assets/snowdrift.svg');
     }
+}
+
+#app-mount [class*='sidebar_'] [class*='guilds_'] /* server list */,
+#app-mount [class*='sidebarList_'] /* channel list */,
+#app-mount [class^='container_']:has(> [class*='membersWrap_']) /* member list */ {
+    background-image: var(--midwinter-cap, none), var(--midwinter-drift, none);
+    background-position:
+        0 0,
+        0 100%;
+    background-size:
+        320px 15px,
+        400px 60px;
+    background-repeat: repeat-x;
+}
+#app-mount [class*='panels_'] /* user panel */,
+#app-mount [class*='chat_'] > [class*='subtitleContainer_'] /* chat title bar */ {
+    background-image: var(--midwinter-cap, none);
+    background-size: 320px 15px;
+    background-repeat: repeat-x;
+}
+
+/* ---------- settings window: solid enough to hide the chat under it ---------- */
+
+#app-mount div[class^='modal__'] {
+    background: var(--bg-floating);
+}
+
+/* ---------- BetterDiscord buttons: dark icons on the accent color ---------- */
+
+.bd-button-filled.bd-button-color-brand,
+.bd-addon-modal-footer .bd-button,
+.bd-addon-controls .bd-button.selected svg {
+    color: var(--text-0);
 }
 
 /* ---------- accessibility ---------- */
@@ -158,7 +219,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
     #app-mount div[class^='bg_']::before,
     #app-mount div[class^='bg_']::after,
-    #app-mount::after {
+    #app-mount::after,
+    body::after {
         animation: none !important;
     }
 }
