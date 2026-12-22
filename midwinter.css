@@ -216,6 +216,25 @@ body {
     color: var(--text-0);
 }
 
+/* ---------- green buttons: discord renamed these variables, midnight still sets the old names ---------- */
+
+body,
+.theme-dark:not(.custom-user-profile-theme),
+.theme-light:not(.custom-user-profile-theme) {
+    --control-connected-background-default: var(--green-3);
+    --control-connected-background-hover: var(--green-4);
+    --control-connected-background-active: var(--green-5);
+    --control-connected-border-default: var(--button-border);
+    --control-connected-border-hover: var(--button-border);
+    --control-connected-border-active: var(--button-border);
+    --control-connected-icon-default: var(--text-0);
+    --control-connected-icon-hover: var(--text-0);
+    --control-connected-icon-active: var(--text-0);
+    --control-connected-text-default: var(--text-0);
+    --control-connected-text-hover: var(--text-0);
+    --control-connected-text-active: var(--text-0);
+}
+
 /* ---------- accessibility ---------- */
 
 @media (prefers-reduced-motion: reduce) {
