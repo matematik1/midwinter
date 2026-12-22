@@ -1,0 +1,165 @@
+/**
+ * @name midwinter
+ * @description a cozy new year theme: dark wood tones, amber lights, snow and a garland. based on midnight by refact0r.
+ * @author matematik1
+ * @version 1.0.0
+ * @website https://github.com/matematik1/midwinter
+ * @source https://github.com/matematik1/midwinter/blob/main/midwinter.theme.css
+*/
+
+/* midnight by refact0r (MIT): layout and colors engine */
+@import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
+/* midwinter: snow, garland, snow caps */
+@import url('https://matematik1.github.io/midwinter/midwinter.css');
+
+body {
+    /* ===== new year options ===== */
+    --snow: on; /* on / off: falling snow behind the panels */
+    --snow-speed: 1; /* 0.5 = slower, 2 = faster */
+    --snow-opacity: 0.8; /* 0 to 1 */
+    --garland: on; /* on / off: garland along the top edge */
+    --garland-twinkle: on; /* on / off: soft twinkling */
+    --snow-caps: on; /* on / off: snow on top of the panels */
+
+    /* background photo: church.webp (default), valley.webp or tree.webp. any other image url works too */
+    /* the gradient darkens the photo, raise 0.25 / 0.45 for a darker one */
+    --background-image: on; /* on / off */
+    --background-image-url: linear-gradient(hsl(24 30% 5% / 0.25), hsl(24 30% 5% / 0.45)), url('https://matematik1.github.io/midwinter/assets/church.webp');
+
+    /* home button icon: tree.svg or snowflake.svg */
+    --custom-dms-icon: custom; /* off: discord icon, hide: no icon, custom: icon below */
+    --dms-icon-svg-url: url('https://matematik1.github.io/midwinter/assets/tree.svg');
+    --dms-icon-svg-size: 95%;
+    --dms-icon-color-before: var(--green-2);
+    --dms-icon-color-after: var(--amber-1);
+    --custom-dms-background: off; /* off, image, color */
+
+    /* ===== midnight options ===== */
+    /* font */
+    --font: 'figtree'; /* '' for the default discord font */
+    --code-font: '';
+    font-weight: 400;
+
+    /* sizes */
+    --gap: 12px; /* spacing between panels */
+    --divider-thickness: 4px;
+    --border-thickness: 1px;
+
+    /* animations */
+    --animations: on; /* on / off */
+    --list-item-transition: 0.2s ease;
+    --dms-icon-svg-transition: 0.4s ease;
+    --border-hover-transition: 0.2s ease;
+
+    /* top bar */
+    --top-bar-height: 26px; /* room for the garland. use var(--gap) if the garland is off */
+    --top-bar-button-position: titlebar; /* off, hide, titlebar */
+    --top-bar-title-position: off; /* off, hide, left */
+    --subtle-top-bar-title: off; /* on / off */
+
+    /* window controls */
+    --custom-window-controls: on; /* on / off */
+    --window-control-size: 14px;
+
+    /* transparency and blur */
+    --transparency-tweaks: on;
+    --remove-bg-layer: off;
+    --clear-panels: on; /* on: snow and photo show through the panels, off: frosted glass panels (heavier for the gpu) */
+    --panel-blur: on; /* on / off: blur for menus and popups, and for panels if clear panels are off */
+    --blur-amount: 12px;
+    --bg-floating: hsl(24 20% 10% / 0.95); /* menus and popups */
+
+    /* chat bar */
+    --custom-chatbar: off; /* off, separated */
+    --chatbar-height: 47px;
+
+    /* user panel */
+    --small-user-panel: on; /* on / off */
+}
+
+:root {
+    --colors: on; /* off: default discord colors */
+
+    /* text */
+    --text-0: hsl(24 30% 8%); /* on colored elements */
+    --text-1: hsl(36 50% 95%); /* brightest */
+    --text-2: hsl(34 34% 87%); /* headings */
+    --text-3: hsl(32 22% 77%); /* normal text */
+    --text-4: hsl(30 13% 62%); /* icons and channels */
+    --text-5: hsl(28 9% 48%); /* muted channels, timestamps */
+
+    /* backgrounds: the last number is opacity, raise it for more contrast */
+    --bg-1: hsl(26 18% 24% / 0.75); /* buttons when clicked */
+    --bg-2: hsl(26 18% 19% / 0.75); /* buttons */
+    --bg-3: hsl(24 20% 13% / 0.75); /* secondary elements */
+    --bg-4: hsl(24 24% 8% / 0.75); /* main panels */
+    --hover: hsl(32 40% 70% / 0.06);
+    --active: hsl(32 40% 70% / 0.12);
+    --active-2: hsl(32 40% 70% / 0.18);
+    --message-hover: hsl(24 30% 4% / 0.18);
+
+    /* accents */
+    --accent-1: var(--amber-1); /* links */
+    --accent-2: var(--amber-2);
+    --accent-3: var(--amber-3); /* buttons */
+    --accent-4: var(--amber-4); /* buttons when hovered */
+    --accent-5: var(--amber-5); /* buttons when clicked */
+    --accent-new: var(--red-2); /* notifications */
+    --mention: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 88%) 40%, transparent);
+    --mention-hover: linear-gradient(to right, color-mix(in hsl, var(--accent-2), transparent 93%) 40%, transparent);
+    --reply: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 90%) 40%, transparent);
+    --reply-hover: linear-gradient(to right, color-mix(in hsl, var(--text-3), transparent 95%) 40%, transparent);
+
+    /* status */
+    --online: var(--green-2);
+    --dnd: var(--red-2);
+    --idle: var(--yellow-2);
+    --streaming: var(--purple-2);
+    --offline: var(--text-4);
+
+    /* borders */
+    --border-light: var(--hover);
+    --border: var(--active);
+    --border-hover: hsl(34 70% 70% / 0.28);
+    --button-border: hsl(34 40% 90% / 0.1);
+
+    /* amber: the lights */
+    --amber-1: oklch(82% 0.11 72);
+    --amber-2: oklch(77% 0.12 68);
+    --amber-3: oklch(72% 0.12 65);
+    --amber-4: oklch(67% 0.12 62);
+    --amber-5: oklch(62% 0.11 60);
+
+    /* red: baubles */
+    --red-1: oklch(73% 0.13 32);
+    --red-2: oklch(68% 0.14 31);
+    --red-3: oklch(63% 0.14 30);
+    --red-4: oklch(58% 0.14 29);
+    --red-5: oklch(53% 0.13 28);
+
+    /* green: fir */
+    --green-1: oklch(77% 0.09 145);
+    --green-2: oklch(72% 0.1 146);
+    --green-3: oklch(66% 0.1 147);
+    --green-4: oklch(60% 0.09 148);
+    --green-5: oklch(54% 0.08 149);
+
+    /* blue: evening snow */
+    --blue-1: oklch(79% 0.07 240);
+    --blue-2: oklch(74% 0.08 242);
+    --blue-3: oklch(68% 0.08 244);
+    --blue-4: oklch(62% 0.08 246);
+    --blue-5: oklch(56% 0.08 248);
+
+    --yellow-1: oklch(87% 0.12 96);
+    --yellow-2: oklch(83% 0.13 95);
+    --yellow-3: oklch(77% 0.12 94);
+    --yellow-4: oklch(71% 0.11 93);
+    --yellow-5: oklch(65% 0.1 92);
+
+    --purple-1: oklch(76% 0.09 345);
+    --purple-2: oklch(70% 0.11 345);
+    --purple-3: oklch(64% 0.11 345);
+    --purple-4: oklch(58% 0.11 345);
+    --purple-5: oklch(52% 0.1 345);
+}

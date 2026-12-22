@@ -1,0 +1,164 @@
+/*
+ * midwinter: snow, garland and snow caps on top of midnight by refact0r.
+ * Loaded by midwinter.theme.css, which also holds every setting.
+ *
+ * Selectors match class prefixes ("bg_") and not full names ("bg_Fd0FEH"),
+ * because Discord changes the suffix with its updates.
+ */
+
+body {
+    --snow-speed: 1;
+    --snow-opacity: 0.8;
+}
+
+@property --snow {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+@property --garland {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+@property --garland-twinkle {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+@property --clear-panels {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+@property --snow-caps {
+    syntax: 'off | on';
+    inherits: false;
+    initial-value: on;
+}
+
+/* ---------- falling snow: behind the panels, so it never covers text ---------- */
+
+@container body style(--snow: on) {
+    #app-mount div[class^='bg_'] {
+        overflow: hidden;
+
+        /* the layer is one tile taller than the window and moves by exactly one tile */
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            inset: calc(var(--tile) * -1) -40px 0;
+            opacity: var(--snow-opacity);
+            pointer-events: none;
+            animation:
+                midwinter-fall calc(var(--fall) / var(--snow-speed)) linear infinite,
+                midwinter-sway var(--sway) ease-in-out infinite alternate;
+        }
+        &::before {
+            --tile: 900px;
+            --fall: 42s;
+            --sway: 9s;
+            background: url('assets/snow-far.svg') 0 0 / 700px 900px;
+        }
+        &::after {
+            --tile: 1100px;
+            --fall: 28s;
+            --sway: 7s;
+            background: url('assets/snow-near.svg') 0 0 / 900px 1100px;
+        }
+    }
+
+    /* no work for the GPU while you are in a game or another window */
+    html:not(.app-focused) #app-mount div[class^='bg_']::before,
+    html:not(.app-focused) #app-mount div[class^='bg_']::after {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes midwinter-fall {
+    to {
+        transform: translateY(var(--tile));
+    }
+}
+@keyframes midwinter-sway {
+    from {
+        translate: -18px 0;
+    }
+    to {
+        translate: 18px 0;
+    }
+}
+
+/* ---------- clear panels: no blur in the main window, so snow shows through ---------- */
+/* menus and popups live outside of base_ and keep their blur */
+
+@container body style(--clear-panels: on) {
+    #app-mount div[class*='base_'] {
+        --panel-backdrop-filter: none;
+    }
+}
+
+/* ---------- garland along the top edge of the window ---------- */
+
+@container body style(--garland: on) {
+    #app-mount::before,
+    #app-mount::after {
+        content: '';
+        position: fixed;
+        inset: 0 0 auto;
+        height: 24px;
+        z-index: 100;
+        pointer-events: none;
+        background: url('assets/garland.svg') 50% 0 / 480px 24px repeat-x;
+    }
+    #app-mount::after {
+        background-image: url('assets/garland-glow.svg');
+    }
+    #app-mount:fullscreen::before,
+    #app-mount:fullscreen::after {
+        display: none;
+    }
+}
+
+@container body style(--garland-twinkle: on) {
+    #app-mount::after {
+        animation: midwinter-twinkle 3.5s ease-in-out infinite alternate;
+    }
+    html:not(.app-focused) #app-mount::after {
+        animation-play-state: paused;
+    }
+}
+
+@keyframes midwinter-twinkle {
+    from {
+        opacity: 0.15;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ---------- snow caps on the panels (not on the chat, to keep messages readable) ---------- */
+
+@container body style(--snow-caps: on) {
+    #app-mount [class*='sidebar_'] [class*='guilds_'] /* server list */,
+    #app-mount [class*='sidebarList_'] /* channel list */,
+    #app-mount [class*='panels_'] /* user panel */,
+    #app-mount [class*='chat_'] > [class*='subtitleContainer_'] /* chat title bar */,
+    #app-mount [class^='container_']:has(> [class*='membersWrap_']) /* member list */ {
+        background-image: url('assets/snowcap.svg');
+        background-size: 288px 9px;
+        background-repeat: repeat-x;
+    }
+}
+
+/* ---------- accessibility ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    #app-mount div[class^='bg_']::before,
+    #app-mount div[class^='bg_']::after,
+    #app-mount::after {
+        animation: none !important;
+    }
+}
