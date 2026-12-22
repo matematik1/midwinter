@@ -2,7 +2,7 @@
  * @name midwinter
  * @description a new year theme: winter night colors, warm lights, heavy snow and a garland. based on midnight by refact0r.
  * @author matematik1
- * @version 1.1.0
+ * @version 1.1.1
  * @website https://github.com/matematik1/midwinter
  * @source https://github.com/matematik1/midwinter/blob/main/midwinter.theme.css
 */
@@ -10,7 +10,7 @@
 /* midnight by refact0r (MIT): layout and colors engine */
 @import url('https://refact0r.github.io/midnight-discord/build/midnight.css');
 /* midwinter: snow, garland, snow caps */
-@import url('https://matematik1.github.io/midwinter/midwinter.css');
+@import url('https://matematik1.github.io/midwinter/midwinter.css?v=1.1.1');
 
 body {
     /* ===== new year options ===== */
@@ -33,7 +33,7 @@ body {
     --dms-icon-svg-url: url('https://matematik1.github.io/midwinter/assets/tree.svg');
     --dms-icon-svg-size: 95%;
     --dms-icon-color-before: var(--green-2);
-    --dms-icon-color-after: var(--amber-1);
+    --dms-icon-color-after: var(--text-0); /* on the accent color */
     --custom-dms-background: off; /* off, image, color */
 
     /* ===== midnight options ===== */
