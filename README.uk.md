@@ -4,7 +4,9 @@
 
 Новорічна тема для BetterDiscord: темна зимова ніч, теплі вогники, багато снігу й гірлянда. Зроблена на основі midnight від refact0r.
 
-![Вигляд теми](assets/preview.png)
+![midwinter у Discord](assets/screenshot.webp)
+
+<sub>midwinter на сервері LIGALIZ.</sub>
 
 ## Встановлення
 

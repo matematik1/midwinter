@@ -4,9 +4,13 @@ A new year theme for [BetterDiscord](https://betterdiscord.app): a dark winter n
 
 [Ukrainian version](README.uk.md)
 
+![midwinter in Discord](assets/screenshot.webp)
+
+<sub>midwinter on the LIGALIZ server.</sub>
+
 ![Theme preview](assets/preview.png)
 
-<sub>Captured on a test page that uses Discord's styles.</sub>
+<sub>A test page that uses Discord's styles.</sub>
 
 ## Install
 
